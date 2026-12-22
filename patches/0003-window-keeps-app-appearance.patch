@@ -1,0 +1,10 @@
+--- a/macos/Sources/Features/Terminal/TerminalController.swift
++++ b/macos/Sources/Features/Terminal/TerminalController.swift
+@@ -642,6 +642,7 @@
+     private func syncAppearance(_ surfaceConfig: Ghostty.SurfaceView.DerivedConfig) {
+         // Let our window handle its own appearance
+         guard let window = window as? TerminalWindow else { return }
++        let surfaceConfig = ProxicaWindowStyle.windowAppearance(surfaceConfig, focused: focusedSurface, app: ghostty.config)
+ 
+         // Sync our zoom state for splits
+         window.surfaceIsZoomed = surfaceTree.zoomed != nil

@@ -1,0 +1,109 @@
+diff --git a/macos/Sources/Features/Terminal/BaseTerminalController.swift b/macos/Sources/Features/Terminal/BaseTerminalController.swift
+index 79ca5b6e0..e345c67ef 100644
+--- a/macos/Sources/Features/Terminal/BaseTerminalController.swift
++++ b/macos/Sources/Features/Terminal/BaseTerminalController.swift
+@@ -107,7 +107,7 @@ class BaseTerminalController: NSWindowController,
+     }
+ 
+     /// The last computed title from the focused surface (without the override).
+-    private var lastComputedTitle: String = "👻"
++    private var lastComputedTitle: String = ProxicaTabTitles.placeholder
+ 
+     /// The time that undo/redo operations that contain running ptys are valid for.
+     var undoExpiration: Duration {
+@@ -895,7 +895,7 @@ class BaseTerminalController: NSWindowController,
+                 .store(in: &focusedSurfaceCancellables)
+         } else {
+             // There is no surface to listen to titles for.
+-            titleDidChange(to: "👻")
++            titleDidChange(to: ProxicaTabTitles.placeholder)
+         }
+     }
+ 
+diff --git a/macos/Sources/Features/Terminal/Window Styles/Terminal.xib b/macos/Sources/Features/Terminal/Window Styles/Terminal.xib
+index 5b76a9b12..9d5d3184f 100644
+--- a/macos/Sources/Features/Terminal/Window Styles/Terminal.xib	
++++ b/macos/Sources/Features/Terminal/Window Styles/Terminal.xib	
+@@ -13,7 +13,7 @@
+         </customObject>
+         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+-        <window title="👻 Ghostty" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="TerminalWindow" customModule="Ghostty" customModuleProvider="target">
++        <window title="" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="TerminalWindow" customModule="Ghostty" customModuleProvider="target">
+             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+             <rect key="contentRect" x="0.0" y="0.0" width="800" height="600"/>
+diff --git a/macos/Sources/Features/Terminal/Window Styles/TerminalHiddenTitlebar.xib b/macos/Sources/Features/Terminal/Window Styles/TerminalHiddenTitlebar.xib
+index eb4675657..c66204e2f 100644
+--- a/macos/Sources/Features/Terminal/Window Styles/TerminalHiddenTitlebar.xib	
++++ b/macos/Sources/Features/Terminal/Window Styles/TerminalHiddenTitlebar.xib	
+@@ -13,7 +13,7 @@
+         </customObject>
+         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+-        <window title="👻 Ghostty" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="HiddenTitlebarTerminalWindow" customModule="Ghostty" customModuleProvider="target">
++        <window title="" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="HiddenTitlebarTerminalWindow" customModule="Ghostty" customModuleProvider="target">
+             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+             <rect key="contentRect" x="0.0" y="0.0" width="800" height="600"/>
+diff --git a/macos/Sources/Features/Terminal/Window Styles/TerminalTabsTitlebarTahoe.xib b/macos/Sources/Features/Terminal/Window Styles/TerminalTabsTitlebarTahoe.xib
+index ae7751b9c..28f1f1a53 100644
+--- a/macos/Sources/Features/Terminal/Window Styles/TerminalTabsTitlebarTahoe.xib	
++++ b/macos/Sources/Features/Terminal/Window Styles/TerminalTabsTitlebarTahoe.xib	
+@@ -13,7 +13,7 @@
+         </customObject>
+         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+-        <window title="👻 Ghostty" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="TitlebarTabsTahoeTerminalWindow" customModule="Ghostty" customModuleProvider="target">
++        <window title="" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="TitlebarTabsTahoeTerminalWindow" customModule="Ghostty" customModuleProvider="target">
+             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+             <rect key="contentRect" x="0.0" y="0.0" width="800" height="600"/>
+diff --git a/macos/Sources/Features/Terminal/Window Styles/TerminalTabsTitlebarVentura.xib b/macos/Sources/Features/Terminal/Window Styles/TerminalTabsTitlebarVentura.xib
+index bf53a4510..4b7f1087e 100644
+--- a/macos/Sources/Features/Terminal/Window Styles/TerminalTabsTitlebarVentura.xib	
++++ b/macos/Sources/Features/Terminal/Window Styles/TerminalTabsTitlebarVentura.xib	
+@@ -13,7 +13,7 @@
+         </customObject>
+         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+-        <window title="👻 Ghostty" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="TitlebarTabsVenturaTerminalWindow" customModule="Ghostty" customModuleProvider="target">
++        <window title="" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="TitlebarTabsVenturaTerminalWindow" customModule="Ghostty" customModuleProvider="target">
+             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+             <rect key="contentRect" x="0.0" y="0.0" width="800" height="600"/>
+diff --git a/macos/Sources/Features/Terminal/Window Styles/TerminalTransparentTitlebar.xib b/macos/Sources/Features/Terminal/Window Styles/TerminalTransparentTitlebar.xib
+index 25922e2f3..357709b92 100644
+--- a/macos/Sources/Features/Terminal/Window Styles/TerminalTransparentTitlebar.xib	
++++ b/macos/Sources/Features/Terminal/Window Styles/TerminalTransparentTitlebar.xib	
+@@ -13,7 +13,7 @@
+         </customObject>
+         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+-        <window title="👻 Ghostty" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="TransparentTitlebarTerminalWindow" customModule="Ghostty" customModuleProvider="target">
++        <window title="" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="QvC-M9-y7g" customClass="TransparentTitlebarTerminalWindow" customModule="Ghostty" customModuleProvider="target">
+             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
+             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
+             <rect key="contentRect" x="0.0" y="0.0" width="800" height="600"/>
+diff --git a/macos/Sources/Ghostty/Surface View/SurfaceView_AppKit.swift b/macos/Sources/Ghostty/Surface View/SurfaceView_AppKit.swift
+index f77985f7e..95e2f74d8 100644
+--- a/macos/Sources/Ghostty/Surface View/SurfaceView_AppKit.swift	
++++ b/macos/Sources/Ghostty/Surface View/SurfaceView_AppKit.swift	
+@@ -295,7 +295,7 @@ extension Ghostty {
+             // Set a timer to show the ghost emoji after 500ms if no title is set
+             titleFallbackTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { [weak self] _ in
+                 if let self = self, self.title.isEmpty {
+-                    self.title = "👻"
++                    self.title = ProxicaTabTitles.placeholder
+                 }
+             }
+ 
+@@ -600,7 +600,7 @@ extension Ghostty {
+                     // Empty means that user wants the title to be set automatically
+                     // We also need to reload the config for the "title" property to be
+                     // used again by this tab.
+-                    let prevTitle = titleFromTerminal ?? "👻"
++                    let prevTitle = titleFromTerminal ?? ProxicaTabTitles.placeholder
+                     titleFromTerminal = nil
+                     setTitle(prevTitle)
+                 } else {

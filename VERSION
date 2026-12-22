@@ -1,0 +1,5 @@
+# Proxica's version, read by scripts/gen-xcodeproj.py.
+# MARKETING_VERSION is what users see (About box, DMG name).
+# BUILD must go up for every package you ship: Sparkle compares it.
+MARKETING_VERSION=1.0.4
+BUILD=7

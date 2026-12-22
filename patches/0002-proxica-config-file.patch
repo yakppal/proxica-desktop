@@ -1,0 +1,18 @@
+diff --git a/macos/Sources/App/AppDelegate.swift b/macos/Sources/App/AppDelegate.swift
+index 30ac31a68..57ba09153 100644
+--- a/macos/Sources/App/AppDelegate.swift
++++ b/macos/Sources/App/AppDelegate.swift
+@@ -173,11 +173,8 @@ class AppDelegate: NSObject,
+     @MainActor private lazy var menuShortcutManager = Ghostty.MenuShortcutManager()
+ 
+     override init() {
+-#if DEBUG
+-        ghostty = Ghostty.App(configPath: ProcessInfo.processInfo.environment["GHOSTTY_CONFIG_PATH"])
+-#else
+-        ghostty = Ghostty.App()
+-#endif
++        FontCatalog.registerTerminalAppFonts()
++        ghostty = Ghostty.App(configPath: ProxicaConfigFile.prepare())
+         super.init()
+ 
+         ghostty.delegate = self

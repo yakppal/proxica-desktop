@@ -1,0 +1,29 @@
+diff --git a/macos/Sources/App/AppDelegate.swift b/macos/Sources/App/AppDelegate.swift
+index 57ba09153..6bc4e1ada 100644
+--- a/macos/Sources/App/AppDelegate.swift
++++ b/macos/Sources/App/AppDelegate.swift
+@@ -410,6 +410,8 @@ class AppDelegate: NSObject,
+             }
+         }
+ 
++        if let reply = ProxicaQuit.confirm(windowSaveState: ghostty.config.windowSaveState) { return reply }
++
+         // If our app says we don't need to confirm, we can exit now.
+         if !ghostty.needsConfirmQuit { return .terminateNow }
+ 
+diff --git a/macos/Sources/Features/Terminal/TerminalRestorable.swift b/macos/Sources/Features/Terminal/TerminalRestorable.swift
+index c93ea75b6..1eb98ff0c 100644
+--- a/macos/Sources/Features/Terminal/TerminalRestorable.swift
++++ b/macos/Sources/Features/Terminal/TerminalRestorable.swift
+@@ -145,6 +145,11 @@ class TerminalWindowRestoration: NSObject, NSWindowRestoration {
+             return
+         }
+ 
++        if ProxicaQuit.skipsRestore {
++            completionHandler(nil, nil)
++            return
++        }
++
+         // Decode the state. If we can't decode the state, then we can't restore.
+         guard let state = TerminalRestorableState(coder: state) else {
+             completionHandler(nil, TerminalRestoreError.stateDecodeFailed)

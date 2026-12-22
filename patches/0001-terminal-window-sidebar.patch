@@ -1,0 +1,15 @@
+diff --git a/macos/Sources/Features/Terminal/TerminalController.swift b/macos/Sources/Features/Terminal/TerminalController.swift
+index 5fd346583..0aa38517e 100644
+--- a/macos/Sources/Features/Terminal/TerminalController.swift
++++ b/macos/Sources/Features/Terminal/TerminalController.swift
+@@ -1109,7 +1109,9 @@ class TerminalController: BaseTerminalController, TabGroupCloseCoordinator.Contr
+ 
+         // Initialize our content view to the SwiftUI root
+         let container = TerminalViewContainer {
+-            TerminalView(ghostty: ghostty, viewModel: self, delegate: self)
++            ProxicaWindowContent(controller: self) {
++                TerminalView(ghostty: ghostty, viewModel: self, delegate: self)
++            }
+         }
+ 
+         // Set the initial content size on the container so that

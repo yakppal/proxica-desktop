@@ -1,0 +1,13 @@
+diff --git a/macos/Sources/Features/Terminal/Window Styles/TerminalWindow.swift b/macos/Sources/Features/Terminal/Window Styles/TerminalWindow.swift
+index 81b6666a1..a0f0b11ff 100644
+--- a/macos/Sources/Features/Terminal/Window Styles/TerminalWindow.swift	
++++ b/macos/Sources/Features/Terminal/Window Styles/TerminalWindow.swift	
+@@ -579,7 +579,7 @@ class TerminalWindow: NSWindow {
+                 surface = terminalController.surfaceTree.root?.leftmostLeaf()
+             }
+ 
+-            if let surface {
++            if let surface, !ProxicaWindowStyle.keepsAppChrome(surface) {
+                 let backgroundColor = surface.backgroundColor ?? surface.derivedConfig.backgroundColor
+                 let alpha = surface.derivedConfig.backgroundOpacity.clamped(to: 0.001...1)
+                 return NSColor(backgroundColor).withAlphaComponent(alpha)

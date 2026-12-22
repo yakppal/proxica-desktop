@@ -1,0 +1,62 @@
+diff --git a/macos/Sources/Features/Terminal/ErrorView.swift b/macos/Sources/Features/Terminal/ErrorView.swift
+index 31078ac04..567e5523b 100644
+--- a/macos/Sources/Features/Terminal/ErrorView.swift
++++ b/macos/Sources/Features/Terminal/ErrorView.swift
+@@ -3,14 +3,11 @@ import SwiftUI
+ struct ErrorView: View {
+     var body: some View {
+         HStack {
+-            Image("AppIconImage")
+-                .resizable()
+-                .scaledToFit()
+-                .frame(width: 128, height: 128)
++            ProxicaErrorIcon()
+ 
+             VStack(alignment: .leading) {
+                 Text("Oh, no. 😭").font(.title)
+-                Text("Something went fatally wrong.\nCheck the logs and restart Ghostty.")
++                Text("Something went fatally wrong.\nCheck the logs and restart Proxica.")
+             }
+         }
+         .padding()
+diff --git a/macos/Sources/Features/Terminal/TerminalView.swift b/macos/Sources/Features/Terminal/TerminalView.swift
+index b6e1c637c..f6c2cc953 100644
+--- a/macos/Sources/Features/Terminal/TerminalView.swift
++++ b/macos/Sources/Features/Terminal/TerminalView.swift
+@@ -67,7 +67,7 @@ struct TerminalView<ViewModel: TerminalViewModel>: View {
+     var body: some View {
+         switch ghostty.readiness {
+         case .loading:
+-            Text("Loading")
++            ProxicaLoadingView()
+         case .error:
+             ErrorView()
+         case .ready:
+diff --git a/macos/Sources/Ghostty/Surface View/SurfaceView.swift b/macos/Sources/Ghostty/Surface View/SurfaceView.swift
+index e1fab0a3a..c31b8c093 100644
+--- a/macos/Sources/Ghostty/Surface View/SurfaceView.swift	
++++ b/macos/Sources/Ghostty/Surface View/SurfaceView.swift	
+@@ -174,10 +174,7 @@ extension Ghostty {
+     struct SurfaceRendererUnhealthyView: View {
+         var body: some View {
+             HStack {
+-                Image("AppIconImage")
+-                    .resizable()
+-                    .scaledToFit()
+-                    .frame(width: 128, height: 128)
++                ProxicaErrorIcon()
+ 
+                 VStack(alignment: .leading) {
+                     Text("Oh, no. 😭").font(.title)
+@@ -196,10 +193,7 @@ extension Ghostty {
+     struct SurfaceErrorView: View {
+         var body: some View {
+             HStack {
+-                Image("AppIconImage")
+-                    .resizable()
+-                    .scaledToFit()
+-                    .frame(width: 128, height: 128)
++                ProxicaErrorIcon()
+ 
+                 VStack(alignment: .leading) {
+                     Text("Oh, no. 😭").font(.title)
